@@ -312,9 +312,11 @@ function versus(){const el=$('versus'),v=S.vs;el.hidden=!v;if(!v)return;if(S.qs.
 // 색은 정답 구간에서 떨어진 정도. 열 칸일 때는 두 칸을 한 단계로 친다
 const off=i=>{const k=nk();return Math.abs(S.ans[i]-Math.min(k-1,Math.floor(Math.abs(get(S.qs[i][0]).r)*k)))},step=i=>right(i)?0:S.mode==='B'?3:Math.min(3,Math.ceil(off(i)*5/nk()));
 function shareText(){const A_=S.mode==='A',n=S.qs.length,st=S.qs.map((_,i)=>step(i)),near=st.filter(x=>x===1).length,sq=st.map((x,i)=>(i&&i%10===0?'\n':'')+['🟩','🟨','🟧','🟥'][x]).join(''),top=RK[S.id]?.top;
- const miss=i=>{const q=S.qs[i].map(z=>Math.abs(get(z).r));return A_?Math.abs((S.ans[i]+.5)/nk()-q[0]):Math.abs(q[0]-q[1])},W=st.map((x,i)=>x?i:-1).filter(i=>i>=0).sort((a,b)=>miss(b)-miss(a))[0],pn=z=>{const w=get(z);return`${vn(w.x)} × ${vn(w.y)} [${un(w.f)}]`};
+ const miss=i=>{const q=S.qs[i].map(z=>Math.abs(get(z).r));return A_?Math.abs((S.ans[i]+.5)/nk()-q[0]):Math.abs(q[0]-q[1])},bad=st.map((x,i)=>x?i:-1).filter(i=>i>=0).sort((a,b)=>miss(b)-miss(a)),
+  // 받은 사람이 바로 알아듣게, 풀이가 붙은 변수와 수학 자료가 적은 문제를 먼저 고르고 그 안에서 크게 틀린 것을 쓴다
+  jarg=i=>S.qs[i].reduce((c,z)=>{const w=get(z);return c+!!w.x.d+!!w.y.d+(w.f.cat==='수학')},0),W=[...bad].sort((a,b)=>jarg(a)-jarg(b))[0],pn=z=>{const w=get(z);return`${vn(w.x)} × ${vn(w.y)} [${un(w.f)}]`};
  const o=[t('상관 직관 퀴즈','Correlation Intuition')+' 🎯 '+(A_?t(`직관 점수 ${sense().score}`,`Intuition score ${sense().score}`):mn())+(top?t(` · 상위 ${top}%`,` · top ${top}%`):''),'',sq,t(`${okn()}/${n} 정답`,`${okn()}/${n} correct`)+(A_&&near?nk()===5?t(` · 한 칸 차이 ${near}개`,` · ${near} off by one`):t(` · 아깝게 틀림 ${near}개`,` · ${near} close`):''),''];
- if(W==null)o.push(t('다 맞혔습니다!','I got them all!'));else if(A_)o.push(t('내가 제일 크게 틀린 문제:','My worst miss:'),pn(S.qs[W][0]),t('상관이 얼마나 될까?','How strongly do these correlate?'));else o.push(t('내가 틀린 문제, 어느 쪽 상관이 더 강할까?','I got this wrong. Which pair correlates more strongly?'),'1. '+pn(S.qs[W][0]),'2. '+pn(S.qs[W][1]));
+ if(W==null)o.push(t('다 맞혔습니다!','I got them all!'));else if(A_)o.push(W===bad[0]?t('내가 제일 크게 틀린 문제:','My worst miss:'):t('내가 틀린 문제:','One I got wrong:'),pn(S.qs[W][0]),t('상관이 얼마나 될까?','How strongly do these correlate?'));else o.push(t('내가 틀린 문제, 어느 쪽 상관이 더 강할까?','I got this wrong. Which pair correlates more strongly?'),'1. '+pn(S.qs[W][0]),'2. '+pn(S.qs[W][1]));
  if(SHARE)o.push('',t('나랑 같은 문제 풀어 보기 👇','Try the same questions 👇'),location.origin+location.pathname+'?'+(L==='en'?'lang=en&':'')+'g='+pack());return o.join('\n')}
 // 앱 안 브라우저는 클립보드나 공유 창을 막는 일이 있어 차례로 시도하고, 다 막히면 글을 직접 복사하도록 보여 준다
 const CANSHARE=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
