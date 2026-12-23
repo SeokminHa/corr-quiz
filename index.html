@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>상관 감각 퀴즈</title>
-<meta name="claude:search" content="두 변수의 상관계수 크기를 직감으로 맞히는 한국어 퀴즈. 상관 구간 맞히기와 두 쌍 중 더 센 쪽 고르기, 두 가지 방식으로 원하는 수만큼 문제를 풀고 산점도로 답을 확인한다. 수학, 음악, 스포츠, 연구, 생물, 음식 등의 실제 자료를 쓴다. 파랑과 주황이 화면을 반씩 나누는 디자인. Correlation guessing game, spurious correlations, this-or-that quiz.">
+<meta name="claude:search" content="두 변수의 상관계수 크기를 직감으로 맞히는 퀴즈. 한국어와 영어로 할 수 있다. 상관 구간 맞히기와 두 쌍 중 더 센 쪽 고르기, 두 가지 방식으로 원하는 수만큼 문제를 풀고 산점도로 답을 확인한다. 수학, 음악, 스포츠, 연구, 생물, 음식 등의 실제 자료를 쓴다. 파랑과 주황이 화면을 반씩 나누는 디자인. Correlation guessing game, spurious correlations, this-or-that quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="두 숫자가 얼마나 같이 움직일까? 상관계수의 크기를 직감으로 맞히는 퀴즈.">
 <meta property="og:title" content="상관 감각 퀴즈"><meta property="og:description" content="두 숫자가 얼마나 같이 움직일까? 직감을 재 보세요."><meta property="og:type" content="website">
@@ -28,9 +28,11 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <style>
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,4vw)}
 header button{background:none;border:0;padding:8px 0;min-height:44px}
-#logo{font-family:'Black Han Sans',sans-serif;font-size:22px}
+header button{white-space:nowrap}nav{display:flex;align-items:center;gap:20px}@media(max-width:460px){nav{gap:14px}#langnow{display:none}#lang{min-width:44px;justify-content:center}}.lang{position:relative}#lang{display:inline-flex;align-items:center;gap:6px}
+#langs{position:absolute;right:0;top:100%;z-index:9;min-width:140px;padding:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0003}#langs button{display:block;width:100%;padding:8px 12px;text-align:left;border-radius:8px}#langs button:hover{background:var(--soft)}#langs [aria-current=true]{font-weight:700}
+#logo{font-family:'Black Han Sans',sans-serif;font-size:clamp(19px,5vw,22px)}
 </style>
-<header><button id="logo">상관 감각</button><button id="navdata">자료실</button></header>
+<header><button id="logo" data-en="Correlation Sense">상관 감각</button><nav><button id="navdata">자료실</button><div class="lang"><button id="lang" aria-haspopup="true" aria-expanded="false" aria-controls="langs"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4 5.7 4 9s-1 6.4-4 9c-3-2.6-4-5.7-4-9s1-6.4 4-9z"/></svg><span id="langnow">한국어</span></button><div id="langs" hidden><button data-l="ko" lang="ko">한국어</button><button data-l="en" lang="en">English</button></div></div></nav></header>
 
 <main id="home">
 <style>
@@ -48,19 +50,19 @@ header button{background:none;border:0;padding:8px 0;min-height:44px}
 .num input{width:84px;min-height:44px;padding:6px 12px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
 .num input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
 </style>
-<div class="wrap" style="padding-block:10px 22px"><h1 style="font-size:clamp(30px,5vw,46px)">두 숫자, 얼마나 같이 움직일까?</h1>
-<p style="margin:8px 0 0">나라별 초콜릿 소비량과 노벨상 수상자 수의 상관은 0.79였습니다. 다른 것들은 어떨까요? 직감을 재 보세요.</p></div>
+<div class="wrap" style="padding-block:10px 22px"><h1 style="font-size:clamp(30px,5vw,46px)" data-en="How closely do two numbers move together?">두 숫자, 얼마나 같이 움직일까?</h1>
+<p style="margin:8px 0 0" data-en="Across countries, chocolate eaten and Nobel laureates correlate at 0.79. What about everything else? Test your intuition.">나라별 초콜릿 소비량과 노벨상 수상자 수의 상관은 0.79였습니다. 다른 것들은 어떨까요? 직감을 재 보세요.</p></div>
 <div class="split">
-<button class="half" id="startA"><span><h2>구간<br>맞히기</h2><p>두 변수의 상관계수가 어느 구간에 드는지 고릅니다.</p></span><svg id="hA" aria-hidden="true"></svg></button>
-<button class="half" id="startB"><span><h2>더 센 쪽<br>고르기</h2><p>두 쌍 가운데 상관이 더 강한 쪽을 고릅니다.</p></span><svg id="hB" aria-hidden="true"></svg></button>
+<button class="half" id="startA"><span><h2 data-en="Guess the<br>range">구간<br>맞히기</h2><p data-en="Choose the range that holds the correlation between two variables.">두 변수의 상관계수가 어느 구간에 드는지 고릅니다.</p></span><svg id="hA" aria-hidden="true"></svg></button>
+<button class="half" id="startB"><span><h2 data-en="Pick the<br>stronger">더 센 쪽<br>고르기</h2><p data-en="Choose which of two pairs has the stronger correlation.">두 쌍 가운데 상관이 더 강한 쪽을 고릅니다.</p></span><svg id="hB" aria-hidden="true"></svg></button>
 </div>
 <div class="wrap opts">
-<div><h3>난이도</h3><div class="row" id="diff"></div><p class="sub" id="diffnote" style="margin:8px 0 0"></p></div>
-<div><h3><label for="cnt">문제 수</label></h3><div class="row" id="counts"><button class="pill" data-n="5">5</button><button class="pill" data-n="10">10</button><button class="pill" data-n="20">20</button><button class="pill" data-n="50">50</button><span class="num"><input id="cnt" type="number" inputmode="numeric" min="1" max="100" step="1">문제</span></div><p class="sub" id="cntnote" style="margin:8px 0 0"></p></div>
-<div><h3>분야</h3><div class="row" id="cats"></div></div>
-<p class="sub" id="status" role="status" style="margin:0">자료를 불러오는 중입니다.</p>
+<div><h3 data-en="Difficulty">난이도</h3><div class="row" id="diff"></div><p class="sub" id="diffnote" style="margin:8px 0 0"></p></div>
+<div><h3><label for="cnt" data-en="Number of questions">문제 수</label></h3><div class="row" id="counts"><button class="pill" data-n="5">5</button><button class="pill" data-n="10">10</button><button class="pill" data-n="20">20</button><button class="pill" data-n="50">50</button><span class="num"><input id="cnt" type="number" inputmode="numeric" min="1" max="100" step="1"><span data-en="questions">문제</span></span></div><p class="sub" id="cntnote" style="margin:8px 0 0"></p></div>
+<div><h3 data-en="Topics">분야</h3><div class="row" id="cats"></div></div>
+<p class="sub" id="status" role="status" style="margin:0" data-en="Loading the data.">자료를 불러오는 중입니다.</p>
 <p id="privacy" hidden></p>
-<p class="sub" style="margin:0">부호는 떼고 크기만 봅니다. 0.7과 −0.7은 같은 세기입니다. 상관이 강해도 원인이라는 뜻은 아닙니다.</p>
+<p class="sub" style="margin:0" data-en="Only the size counts, not the sign: 0.7 and −0.7 are equally strong. A strong correlation does not mean one causes the other.">부호는 떼고 크기만 봅니다. 0.7과 −0.7은 같은 세기입니다. 상관이 강해도 원인이라는 뜻은 아닙니다.</p>
 </div>
 </main>
 
@@ -82,7 +84,7 @@ header button{background:none;border:0;padding:8px 0;min-height:44px}
 .duel{display:grid;grid-template-columns:1fr 1fr}
 .duel>*{border:0;text-align:left;background:var(--blue);color:#fff;padding:clamp(16px,3vw,34px);min-height:min(56vh,430px);display:flex;flex-direction:column;gap:12px}
 .duel>*+*{background:var(--org);color:#1c0d05}
-.duel>.lose .r{opacity:.6}.duel>.win .r::after{content:' 더 셈';font-size:.36em}
+.duel>.lose .r{opacity:.6}.duel>.win .r::after{content:' 더 셈';font-size:.36em}:root[lang=en] .duel>.win .r::after{content:' stronger'}
 .duel .big{font-size:clamp(19px,3.1vw,31px)}
 .duel .r{font-size:clamp(36px,7vw,68px);margin-top:auto}
 .duel svg{width:100%;height:270px;display:block}
@@ -99,21 +101,21 @@ header button{background:none;border:0;padding:8px 0;min-height:44px}
 </style>
 <div class="wrap"><div class="bar" id="bar" aria-hidden="true"></div><p class="unit" id="unit"></p></div>
 <div id="stage"></div>
-<div class="wrap"><div id="below"></div><div class="next" id="nextrow" hidden><button class="go" id="next">다음 문제</button><span class="sub" id="nexthint">Enter 키로도 넘어갑니다</span></div><button class="pill" id="stop" style="margin-bottom:32px" hidden>여기까지 하고 결과 보기</button></div>
+<div class="wrap"><div id="below"></div><div class="next" id="nextrow" hidden><button class="go" id="next">다음 문제</button><span class="sub" id="nexthint" data-en="You can also press Enter">Enter 키로도 넘어갑니다</span></div><button class="pill" id="stop" style="margin-bottom:32px" hidden data-en="Stop here and see results">여기까지 하고 결과 보기</button></div>
 </main>
 
 <main id="result" hidden>
 <style>
 .res{background:var(--blue);color:#fff;padding-block:clamp(28px,5vw,56px)}
 .res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
-.res .big{font-size:clamp(72px,16vw,150px)}
+.nums{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,48px)}.nums span{font-size:15px}.res .big{font-size:clamp(56px,9vw,96px)}
 .res svg{width:100%;height:300px;display:block}
 .list{list-style:none;margin:24px 0;padding:0}
 .list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
 .list b{font-variant-numeric:tabular-nums}
 @media(max-width:640px){.res .wrap{grid-template-columns:minmax(0,1fr)}.res svg{height:240px}}
 </style>
-<div class="res"><div class="wrap"><div><div class="big" id="score"></div><p id="verdict" style="font-size:18px;margin:8px 0 0"></p></div><svg id="calib" role="img" aria-label="내 답과 실제 상관계수 비교"></svg></div></div>
+<div class="res"><div class="wrap"><div><div class="nums"><div><span id="lscore"></span><div class="big" id="score"></div></div><div id="sbox"><span id="lsense"></span><div class="big" id="sense"></div></div></div><p id="verdict" style="font-size:18px;margin:8px 0 0"></p></div><svg id="calib" role="img" aria-label="내 답과 실제 상관계수 비교"></svg></div></div>
 <style>
 .rank{padding-block:28px 4px}.rank .big{font-size:clamp(40px,8vw,72px)}
 #hist{display:flex;align-items:flex-end;gap:3px;height:130px;margin:18px 0 6px}
@@ -122,7 +124,7 @@ header button{background:none;border:0;padding:8px 0;min-height:44px}
 </style>
 <div class="wrap rank" id="rank" aria-live="polite"></div>
 <div class="wrap"><ol class="list" id="list"></ol>
-<div class="next"><button class="go" id="again">다시 하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="tohome">처음으로</button></div>
+<div class="next"><button class="go" id="again" data-en="Play again">다시 하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="tohome" data-en="Home">처음으로</button></div>
 <p class="sub" id="total" style="padding-bottom:40px;margin:0"></p></div>
 </main>
 
@@ -137,26 +139,29 @@ select{width:100%;min-height:46px;font-size:16px;padding:6px 10px;border:1.5px s
 #heat i.on{outline:2px solid var(--org);outline-offset:0;z-index:1}
 @media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap" style="padding-block:8px 48px"><h1 style="font-size:clamp(28px,4.4vw,42px)">자료실</h1><p id="dsum" style="margin:6px 0 0"></p>
-<div class="pick"><label for="sF">자료<select id="sF"></select></label><label for="sX">첫째 변수<select id="sX"></select></label><label for="sY">둘째 변수<select id="sY"></select></label></div>
-<button class="pill" id="rand">아무거나 보여 줘</button>
+<div class="wrap" style="padding-block:8px 48px"><h1 style="font-size:clamp(28px,4.4vw,42px)" data-en="Data library">자료실</h1><p id="dsum" style="margin:6px 0 0"></p>
+<div class="pick"><label for="sF"><span data-en="Dataset">자료</span><select id="sF"></select></label><label for="sX"><span data-en="First variable">첫째 변수</span><select id="sX"></select></label><label for="sY"><span data-en="Second variable">둘째 변수</span><select id="sY"></select></label></div>
+<button class="pill" id="rand" data-en="Show me anything">아무거나 보여 줘</button>
 <div id="dview" style="margin-top:16px"></div>
-<h2 style="font-size:24px;margin-top:20px">이 자료의 모든 쌍</h2><p class="sub" id="heatcap" style="margin:4px 0 0"></p><div id="heat"></div></div>
+<h2 style="font-size:24px;margin-top:20px" data-en="Every pair in this dataset">이 자료의 모든 쌍</h2><p class="sub" id="heatcap" style="margin:4px 0 0"></p><div id="heat"></div></div>
 </main>
 
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CATS=['수학','연구·학교','음악','스포츠','영화·게임','생물·몸','음식','자연·사물','사회·일상','시간의 흐름'];
-const DIFF=[['easy','쉬움'],['mid','보통'],['hard','어려움']];
+const CEN=['Maths','Research & school','Music','Sports','Films & games','Life & body','Food','Nature & things','Society & daily life','Over time'];
+let L='ko';const t=(ko,en)=>L==='en'?en:ko,cn=c=>t(c,CEN[CATS.indexOf(c)]);
+const DIFF=['easy','mid','hard'],DN={easy:['쉬움','Easy'],mid:['보통','Medium'],hard:['어려움','Hard']},dn=d=>t(...DN[d]),mn=()=>S.mode==='A'?t('구간 맞히기','Guess the range'):t('더 센 쪽 고르기','Pick the stronger');
+const NEN={easy:'Guess the range has five ranges and leaves out borderline questions. In Pick the stronger, the two differ by at least 0.4.',mid:'Guess the range has five ranges. In Pick the stronger, the two differ by 0.15 to 0.4.',hard:'Guess the range has ten ranges, each 0.1 wide. In Pick the stronger, both pairs come from the same 0.2 range.'};
 const NOTE={easy:'구간 맞히기는 다섯 칸이고 경계에 걸친 문제를 뺍니다. 고르기는 차이가 0.4 이상 납니다.',mid:'구간 맞히기는 다섯 칸입니다. 고르기는 차이가 0.15에서 0.4 사이입니다.',hard:'구간 맞히기는 0.1 간격 열 칸입니다. 고르기는 같은 0.2 구간에 든 쌍끼리 붙습니다.'};
-const LIVE=false,RANK=10,MAX=100,KEY='corrquiz1';
+const LIVE=false,SHARE=true,RANK=10,MAX=100,KEY='corrquiz1';
 let DB=[],IX={},S={view:'home',mode:'A',n:10,diff:'mid',cats:[...CATS],qs:[],i:0,ans:[],ex:null};
 let store={A:[0,0],B:[0,0]};try{const o=JSON.parse(localStorage.getItem(KEY));if(o){store=o.store||store;if(o.diff)S.diff=o.diff;if(o.n>=1&&o.n<=MAX)S.n=Math.round(o.n);if(o.cats?.length)S.cats=o.cats.filter(c=>CATS.includes(c))}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({store,diff:S.diff,cats:S.cats,n:S.n}))}catch{}};
 const rnd=n=>Math.floor(Math.random()*n),A=p=>Math.abs(p[2]),fmt=r=>(r<0?'−':'')+Math.abs(r).toFixed(2);
 const get=([k,i])=>{const f=IX[k],p=f.pairs[i];return{f,p,x:f.vars[p[0]],y:f.vars[p[1]],r:p[2]}};
-const nm=v=>esc(v.n),log=v=>(v.d?`<small>${esc(v.d)}</small>`:'')+(v.l?'<small>10배 차이를 한 걸음으로 치는 로그 눈금으로 계산합니다.</small>':'');
+const vn=v=>t(v.n,v.ne),vd=v=>t(v.d,v.de),un=f=>t(f.unit,f.ue),fd=f=>t(f.d,f.de),nm=v=>esc(vn(v)),log=v=>(vd(v)?`<small>${esc(vd(v))}</small>`:'')+(v.l?`<small>${t('10배 차이를 한 걸음으로 치는 로그 눈금으로 계산합니다.','Measured on a log scale, where each step means ten times more.')}</small>`:'');
 const nk=()=>S.diff==='hard'?10:5;
 
 /* ---------- 출제 ---------- */
@@ -179,12 +184,15 @@ function start(m){if(!DB.length)return;S.mode=m;S.qs=make();S.i=0;S.ans=[];S.id=
 const box=s=>{const b=s.getBoundingClientRect();return[Math.max(b.width,60),Math.max(b.height,40)]};
 const ext=a=>{let lo=1/0,hi=-1/0;for(const v of a)if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v}return[lo,hi===lo?lo+1:hi]};
 // 저장된 값 → 읽을 수 있는 값과 단위
-const real=(v,z)=>(v.l?10**z:z)*(v.c||1)+(v.o||0),back=(v,x)=>{const z=(x-(v.o||0))/(v.c||1);return v.l?Math.log10(z):z};
-const comma=(x,d)=>x.toLocaleString('ko',{maximumFractionDigits:d}).replace('-','−');
+// 영어 단위. 세는 말은 비우고, 억·만 단위는 배율까지 바꾼다
+const UEN={'가지':'','개':'','건':'','골':'','곳':'','권':'','단계':'','대':'','마리':'','명':'','번':'','번째':'','석':'','수':'','시':'','월':'','위':'','자':'','장':'','종':'','종류':'','타수':'','팀':'','편':'','화':'','회':'','칸':'','kg/년':'kg/yr','광년':'light-years','년':'years','달러':'$','리얄':'QAR','마력':'hp','만 km²':'million km²','목성의 배':'× Jupiter','배':'×','번째 걸음':'step','분':'min','세':'years','시간':'h','시간/주':'h/week','억 톤':'billion t','일':'days','잔/년':'servings/yr','점':'points','주':'weeks','쪽':'pages','초':'s','캐럿':'ct','회/분':'bpm'},USC={'만 km²':.01,'억 톤':.1};
+const us=v=>L==='en'?USC[v.u]||1:1,uu=v=>L==='en'?UEN[v.u]??v.u:v.u;
+const real=(v,z)=>((v.l?10**z:z)*(v.c||1)+(v.o||0))*us(v),back=(v,x)=>{const z=(x/us(v)-(v.o||0))/(v.c||1);return v.l?Math.log10(z):z};
+const comma=(x,d)=>x.toLocaleString(L,{maximumFractionDigits:d}).replace('-','−');
 function show1(v,x){const a=Math.abs(x);if(v.u==='Y')return String(Math.round(x));if(v.u==='M:S'){const t=Math.round(x);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
- if(a>=99999.5){const[k,t]=a>=1e8?[1e8,'억']:[1e4,'만'],y=x/k;return comma(y,Math.abs(y)<100?1:0)+t}
+ if(a>=99999.5){const[k,w]=L==='en'?(a>=1e9?[1e9,'B']:a>=999500?[1e6,'M']:[1e3,'K']):a>=1e8?[1e8,'억']:[1e4,'만'],y=x/k;return comma(y,Math.abs(y)<100?1:0)+w}
  return comma(x,a>=1000?0:a>=100?1:a>=1?2:a>=.1?3:a>=.001?4:6)}
-const unit=v=>v.u==='Y'?'년':v.u==='M:S'?'분:초':v.u||'',val=(v,x)=>show1(v,x)+(v.u==='M:S'||!v.u?'':v.u==='Y'?'년':/^[°%]/.test(v.u)?v.u:/^[a-z]/i.test(v.u)?' '+v.u:v.u);
+const unit=v=>v.u==='Y'?t('년','year'):v.u==='M:S'?t('분:초','min:s'):uu(v)||'',val=(v,x)=>{const n=show1(v,x),u=uu(v);return v.u==='M:S'||!u?n:v.u==='Y'?n+t('년',''):u==='$'?'$'+n:/^[°%]/.test(u)?n+u:L==='en'||/^[a-z]/i.test(u)?n+' '+u:n+u};
 function ticks(v,lo,hi,n){const a=real(v,lo),b=real(v,hi);let o=[];
  if(v.l){const e0=Math.floor(Math.log10(a)),e1=Math.ceil(Math.log10(b));for(const m of(e1-e0>3?[1]:e1-e0>1?[1,3]:[1,2,5]))for(let e=e0;e<=e1;e++)o.push(m*10**e);o=o.filter(x=>x>=a*.999&&x<=b*1.001).sort((x,y)=>x-y);while(o.length>n+1)o=o.filter((_,i)=>i%2===0);if(o.length<2)o=[a,b]}
  else{ // 간격 후보를 큰 것부터 줄여 가며 눈금이 두 개 이상 나오는 첫 간격을 쓴다
@@ -193,7 +201,7 @@ function ticks(v,lo,hi,n){const a=real(v,lo),b=real(v,hi);let o=[];
  return o.map(x=>[back(v,x),show1(v,x)])}
 // 칸보다 긴 이름은 끝을 줄인다
 function fit(els,w){for(const t of els){const f=t.dataset.f??=t.textContent,n=t.dataset.n;t.textContent=f;let k=n.length;while(k>4&&t.getComputedTextLength()>w-14)t.textContent=f.replace(n,n.slice(0,--k)+'…')}}
-const axis=v=>nm(v)+(unit(v)?` (${esc(unit(v))}${v.l?', 로그 눈금':''})`:v.l?' (로그 눈금)':'');
+const axis=v=>nm(v)+(unit(v)?` (${esc(unit(v))}${v.l?t(', 로그 눈금',', log scale'):''})`:v.l?t(' (로그 눈금)',' (log scale)'):'');
 // 가장 가까운 점의 이름과 값을 띄운다
 function hover(svg,pts,reach,html,mark){const box_=svg.parentNode;let pop=box_.querySelector('.pop');if(!pop){pop=document.createElement('div');pop.className='pop';box_.append(pop)}pop.hidden=true;
  const off=()=>{pop.hidden=true;mark(null)},move=e=>{const b=svg.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let k=-1,m=reach;pts.forEach((q,i)=>{const d=q[1]==null?Math.abs(q[0]-x):Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;k=i}});if(k<0)return off();const q=pts[k];mark(q);pop.innerHTML=html(q);pop.hidden=false;
@@ -201,7 +209,7 @@ function hover(svg,pts,reach,html,mark){const box_=svg.parentNode;let pop=box_.q
  svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=e=>{if(e.pointerType==='mouse')off()}}
 const row=(v,x)=>`<span>${nm(v)} <b>${esc(val(v,x))}</b></span>`;
 function scatter(svg,f,p){const[w,h]=box(svg);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
- if(!f.data){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="currentColor" font-size="14">원자료 없이 논문 값만 있습니다</text>`;return}
+ if(!f.data){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="currentColor" font-size="14">${t('원자료 없이 논문 값만 있습니다','Only the published value, no raw data')}</text>`;return}
  const vx=f.vars[p[0]],vy=f.vars[p[1]],X=f.data[p[0]],Y=f.data[p[1]],[a,b]=ext(X.filter((v,i)=>Y[i]!=null)),[c,d]=ext(Y.filter((v,i)=>X[i]!=null)),ty=ticks(vy,c,d,h>260?5:3);
  const L=16+7.6*Math.max(2,...ty.map(t=>[...t[1]].reduce((n,z)=>n+(/[억만]/.test(z)?1.7:1),0))),R=14,T=34,B=48,sx=v=>L+6+(v-a)/(b-a)*(w-L-R-12),sy=v=>h-B-6-(v-c)/(d-c)*(h-T-B-12);
  // 정숫값이 겹치면 점이 안 보여서 표시할 때만 살짝 흩는다
@@ -218,7 +226,7 @@ function lines(svg,f,p,own){const[w,h]=box(svg),nar=w<280,L=10,B=26,T=nar?92:54;
  svg.innerHTML=lg(vx,A_,18,'bt')+lg(vy,B_,nar?56:37,'ot')+`<path d="${path(X,A_)}" fill="none" style="${st('stroke','bt')}" stroke-width="3"/><path d="${path(Y,B_)}" fill="none" style="${st('stroke','ot')}" stroke-width="3" ${own?'stroke-dasharray="6 4"':''}/>`+yr.map((i,k)=>`<text x="${xs(i)}" y="${h-7}" text-anchor="${['start','middle','end'][k]}" font-size="13" fill="currentColor">${esc(f.lab[i])}</text>`).join('')+`<g class="hit" visibility="hidden"><path stroke="currentColor" stroke-opacity=".5"/><circle r="6" style="${st('fill','bt')}"/><circle r="6" style="${st('fill','ot')}"/></g>`;
  {const N_=svg.querySelectorAll('.fit'),G=svg.querySelectorAll('.rg');if(nar)fit(N_,w);G.forEach((g,i)=>{if(nar)g.setAttribute('y',+g.getAttribute('y')+18);else{fit([N_[i]],w-g.getComputedTextLength()-12);g.setAttribute('x',16+N_[i].getComputedTextLength())}})}
  const m=svg.querySelector('.hit'),[ln,c1,c2]=m.children,pts=[];for(let i=i0;i<=i1;i++)if(X[i]!=null||Y[i]!=null)pts.push([xs(i),null,i]);
- hover(svg,pts,40,([,,i])=>`<strong>${esc(f.lab[i])}년</strong>`+(X[i]!=null?row(vx,real(vx,X[i])):'')+(Y[i]!=null?row(vy,real(vy,Y[i])):''),q=>{m.setAttribute('visibility',q?'visible':'hidden');if(!q)return;const i=q[2];ln.setAttribute('d',`M${q[0]} ${T-8}V${h-B}`);[[c1,X,A_],[c2,Y,B_]].forEach(([e,V,k])=>{e.setAttribute('r',V[i]==null?0:6);if(V[i]!=null){e.setAttribute('cx',q[0]);e.setAttribute('cy',k.y(V[i]))}})})}
+ hover(svg,pts,40,([,,i])=>`<strong>${esc(f.lab[i])}${t('년','')}</strong>`+(X[i]!=null?row(vx,real(vx,X[i])):'')+(Y[i]!=null?row(vy,real(vy,Y[i])):''),q=>{m.setAttribute('visibility',q?'visible':'hidden');if(!q)return;const i=q[2];ln.setAttribute('d',`M${q[0]} ${T-8}V${h-B}`);[[c1,X,A_],[c2,Y,B_]].forEach(([e,V,k])=>{e.setAttribute('r',V[i]==null?0:6);if(V[i]!=null){e.setAttribute('cx',q[0]);e.setAttribute('cy',k.y(V[i]))}})})}
 const plot=(svg,q,o)=>q.f.ts?lines(svg,q.f,q.p,o?.own):scatter(svg,q.f,q.p);
 // 구간 단추에 넣는 예시 구름. 정확히 그 상관이 나오도록 직교화한다
 let seed=7;const sr=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},gs=()=>Math.sqrt(-2*Math.log(sr()))*Math.cos(6.2832*sr());
@@ -229,28 +237,28 @@ $('hB').setAttribute('viewBox','0 0 500 150');$('hB').innerHTML=`<g transform="t
 
 /* ---------- 설명 ---------- */
 function facts({f,p,r}){const n=p[4],o=[];
- o.push(Math.abs(r)<.1?'거의 따로 움직입니다.':r>0?'한쪽이 크면 다른 쪽도 큰 편입니다.':'한쪽이 크면 다른 쪽은 작은 편입니다.');
- if(f.ts){o.push(`${n}개 연도의 값으로 계산했습니다.`);if(p[6]!=null)o.push(`해마다의 증감끼리 다시 재면 <b>${fmt(p[6])}</b>입니다.${Math.abs(r)>.5&&Math.abs(p[6])<.3?' 둘 다 오래 오르거나 내린 추세가 상관을 만들었습니다.':''}`)}
- else{const z=Math.atanh(r),s=1/Math.sqrt(n-3);o.push(`표본 ${n.toLocaleString()}개, 95% 신뢰구간 ${fmt(Math.tanh(z-1.96*s))} ~ ${fmt(Math.tanh(z+1.96*s))}`);if(p[3]!=null)o.push(`순위로 재면(스피어만) ${fmt(p[3])}`);if(f.data&&f.data[0].length<f.n)o.push(`그림에는 무작위로 고른 최대 ${f.data[0].length}개만 찍었습니다.`)}
- o.push(`<span class="sub">출처: ${esc(f.src)}</span>`);return'<ul class="facts">'+o.map(t=>`<li>${t}</li>`).join('')+'</ul>'}
-const hint=q=>q.f.data?`<p class="tip">${q.f.ts?'그래프에 손을 대면 그해의 값이 나옵니다':'점에 손을 대면 '+(q.f.lab?'이름과 값이':'값이')+' 나옵니다'}</p>`:'';
-const reveal=(q,head)=>`<div class="rev"><div><div class="fig"><svg role="img" aria-label="${nm(q.x)}, ${nm(q.y)} 그래프"></svg></div>${hint(q)}</div><div>${head||''}<div class="big">${fmt(q.r)}</div>${facts(q)}</div></div>`;
-const gloss=q=>{const L=[q.x,q.y].filter(v=>v.d||v.l);return`${q.f.d?`<p class="sub" style="margin:0 0 6px">${esc(q.f.d)}</p>`:''}${L.length?`<dl class="gl">${L.map(v=>`<dt>${nm(v)}</dt><dd>${esc(v.d||'')}${v.l?' 10배 차이를 한 걸음으로 치는 로그 눈금으로 계산합니다.':''}</dd>`).join('')}</dl>`:''}`};
+ o.push(Math.abs(r)<.1?t('거의 따로 움직입니다.','They move almost independently.'):r>0?t('한쪽이 크면 다른 쪽도 큰 편입니다.','When one is large, the other tends to be large too.'):t('한쪽이 크면 다른 쪽은 작은 편입니다.','When one is large, the other tends to be small.'));
+ if(f.ts){o.push(t(`${n}개 연도의 값으로 계산했습니다.`,`Based on ${n} years.`));if(p[6]!=null)o.push(t(`해마다의 증감끼리 다시 재면 <b>${fmt(p[6])}</b>입니다.`,`Comparing year-to-year changes instead gives <b>${fmt(p[6])}</b>.`)+(Math.abs(r)>.5&&Math.abs(p[6])<.3?t(' 둘 다 오래 오르거나 내린 추세가 상관을 만들었습니다.',' The correlation comes from long trends in both.'):''))}
+ else{const z=Math.atanh(r),s=1/Math.sqrt(n-3),c=[z-1.96*s,z+1.96*s].map(x=>fmt(Math.tanh(x))),k=n.toLocaleString(L);o.push(t(`표본 ${k}개, 95% 신뢰구간 ${c[0]} ~ ${c[1]}`,`Sample of ${k}, 95% confidence interval ${c[0]} to ${c[1]}`));if(p[3]!=null)o.push(t('순위로 재면(스피어만) ','By rank (Spearman): ')+fmt(p[3]));if(f.data&&f.data[0].length<f.n)o.push(t(`그림에는 무작위로 고른 최대 ${f.data[0].length}개만 찍었습니다.`,`The plot shows at most ${f.data[0].length} points, picked at random.`))}
+ o.push(`<span class="sub">${t('출처','Source')}: ${esc(L==='en'&&f.se||f.src)}</span>`);return'<ul class="facts">'+o.map(x=>`<li>${x}</li>`).join('')+'</ul>'}
+const hint=q=>q.f.data?`<p class="tip">${q.f.ts?t('그래프에 손을 대면 그해의 값이 나옵니다','Touch or hover over the chart to see that year'):q.f.lab?t('점에 손을 대면 이름과 값이 나옵니다','Touch or hover over a point to see its name and values'):t('점에 손을 대면 값이 나옵니다','Touch or hover over a point to see its values')}</p>`:'';
+const reveal=(q,head)=>`<div class="rev"><div><div class="fig"><svg role="img" aria-label="${nm(q.x)}, ${nm(q.y)} ${t('그래프','chart')}"></svg></div>${hint(q)}</div><div>${head||''}<div class="big">${fmt(q.r)}</div>${facts(q)}</div></div>`;
+const gloss=q=>{const L=[q.x,q.y].filter(v=>v.d||v.l);return`${q.f.d?`<p class="sub" style="margin:0 0 6px">${esc(fd(q.f))}</p>`:''}${L.length?`<dl class="gl">${L.map(v=>`<dt>${nm(v)}</dt><dd>${esc(vd(v)||'')} ${v.l?`${t('10배 차이를 한 걸음으로 치는 로그 눈금으로 계산합니다.','Measured on a log scale, where each step means ten times more.')}`:''}</dd>`).join('')}</dl>`:''}`};
 
 /* ---------- 문제 화면 ---------- */
 const right=i=>{const a=S.ans[i],q=S.qs[i].map(get);return S.mode==='A'?a===Math.min(nk()-1,Math.floor(Math.abs(q[0].r)*nk())):Math.abs(q[a].r)>=Math.abs(q[1-a].r)};
 function game(){seed=7;const i=S.i,done=S.ans[i]!=null,q=S.qs[i].map(get);
  $('bar').style.gap=S.qs.length>25?'1px':'';$('stop').hidden=!S.ans.length||i===S.qs.length-1&&done;$('bar').innerHTML=S.qs.map((_,j)=>`<i class="${S.ans[j]!=null?(right(j)?'o':'x'):j===i?'c':''}"></i>`).join('');
- $('nextrow').hidden=!done;$('next').textContent=i===S.qs.length-1?'결과 보기':'다음 문제';
- if(S.mode==='A'){const k=nk(),t=q[0],b=Math.min(k-1,Math.floor(Math.abs(t.r)*k));
-  $('unit').innerHTML=`${i+1}/${S.qs.length}. ${t.f.ts?'<b>1950–2022년 사이</b> 해마다 잰 두 값의 상관은?':`<b>${esc(t.f.unit)}</b>에서 두 값의 상관은?`}${!t.f.ts&&t.f.d?`<span class="sub" style="display:block">${esc(t.f.d)}</span>`:''}`;
-  $('stage').innerHTML=`<div class="wrap"><div class="vs big"><div>${nm(t.x)}${log(t.x)}</div><div>${nm(t.y)}${log(t.y)}</div></div><div class="bands" id="bands">${[...Array(k).keys()].map(j=>`<button data-b="${j}" ${done?'disabled':''} class="${done?(j===b?'right':j===S.ans[i]?'wrong':''):''}">${k===5?`<svg viewBox="0 0 100 64" aria-hidden="true">${cs((j+.5)/5)}</svg>`:''}${(j/k).toFixed(1)}–${((j+1)/k).toFixed(1)}</button>`).join('')}</div></div>`;
-  $('below').innerHTML=done?reveal(t,`<p class="mark" style="margin:0;color:var(--${right(i)?'ok':'no'})">${right(i)?'맞혔습니다':Math.abs(S.ans[i]-b)===1?'한 칸 차이로 틀렸습니다':'틀렸습니다'}</p>`):'';
-  if(done)plot($('below').querySelector('svg'),t);
- }else{$('unit').innerHTML=`${i+1}/${S.qs.length}. <b>상관이 더 강한 쪽은?</b>`;
-  $('stage').innerHTML=`<div class="duel" id="duel">${q.map((t,j)=>`<${done?'div':`button data-b="${j}"`} class="half2 ${done?(Math.abs(t.r)<Math.abs(q[1-j].r)?'lose':'win'):''}"><span><b class="du">${esc(t.f.unit)}</b>${t.f.d?`<small style="margin:0">${esc(t.f.d)}</small>`:''}</span><span><span class="big">${nm(t.x)}</span>${log(t.x)}</span><span class="big" aria-hidden="true">×</span><span><span class="big">${nm(t.y)}</span>${log(t.y)}</span>${done?`<div class="fig"><svg role="img" aria-label="${nm(t.x)}, ${nm(t.y)} 그래프"></svg></div><span class="r big">${fmt(t.r)}</span>`:''}</${done?'div':'button'}>`).join('')}</div>`;
-  $('below').innerHTML=done?`<p style="margin:16px 0 0"><b class="mark" style="color:var(--${right(i)?'ok':'no'})">${right(i)?'맞혔습니다.':'틀렸습니다.'}</b> 점이나 그래프에 손을 대면 값이 나옵니다. 세기 차이는 ${Math.abs(Math.abs(q[0].r)-Math.abs(q[1].r)).toFixed(2)}입니다.</p><div class="rev" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${q.map(facts).join('')}</div>`:'';
-  if(done)q.forEach((t,j)=>plot($('duel').children[j].querySelector('svg'),t,{own:1}))}
+ $('nextrow').hidden=!done;$('next').textContent=i===S.qs.length-1?t('결과 보기','See results'):t('다음 문제','Next question');
+ if(S.mode==='A'){const k=nk(),z=q[0],b=Math.min(k-1,Math.floor(Math.abs(z.r)*k));
+  $('unit').innerHTML=`${i+1}/${S.qs.length}. ${z.f.ts?t('<b>1950–2022년 사이</b> 해마다 잰 두 값의 상관은?','<b>Measured every year, 1950–2022</b>: how strongly do these correlate?'):t(`<b>${esc(z.f.unit)}</b>에서 두 값의 상관은?`,`<b>${esc(un(z.f))}</b>: how strongly do these correlate?`)}${!z.f.ts&&z.f.d?`<span class="sub" style="display:block">${esc(fd(z.f))}</span>`:''}`;
+  $('stage').innerHTML=`<div class="wrap"><div class="vs big"><div>${nm(z.x)}${log(z.x)}</div><div>${nm(z.y)}${log(z.y)}</div></div><div class="bands" id="bands">${[...Array(k).keys()].map(j=>`<button data-b="${j}" ${done?'disabled':''} class="${done?(j===b?'right':j===S.ans[i]?'wrong':''):''}">${k===5?`<svg viewBox="0 0 100 64" aria-hidden="true">${cs((j+.5)/5)}</svg>`:''}${(j/k).toFixed(1)}–${((j+1)/k).toFixed(1)}</button>`).join('')}</div></div>`;
+  $('below').innerHTML=done?reveal(z,`<p class="mark" style="margin:0;color:var(--${right(i)?'ok':'no'})">${right(i)?t('맞혔습니다','Correct'):Math.abs(S.ans[i]-b)===1?t('한 칸 차이로 틀렸습니다','Off by one range'):t('틀렸습니다','Wrong')}</p>`):'';
+  if(done)plot($('below').querySelector('svg'),z);
+ }else{$('unit').innerHTML=`${i+1}/${S.qs.length}. <b>${t('상관이 더 강한 쪽은?','Which pair correlates more strongly?')}</b>`;
+  $('stage').innerHTML=`<div class="duel" id="duel">${q.map((z,j)=>`<${done?'div':`button data-b="${j}"`} class="half2 ${done?(Math.abs(z.r)<Math.abs(q[1-j].r)?'lose':'win'):''}"><span><b class="du">${esc(un(z.f))}</b>${z.f.d?`<small style="margin:0">${esc(fd(z.f))}</small>`:''}</span><span><span class="big">${nm(z.x)}</span>${log(z.x)}</span><span class="big" aria-hidden="true">×</span><span><span class="big">${nm(z.y)}</span>${log(z.y)}</span>${done?`<div class="fig"><svg role="img" aria-label="${nm(z.x)}, ${nm(z.y)} ${t('그래프','chart')}"></svg></div><span class="r big">${fmt(z.r)}</span>`:''}</${done?'div':'button'}>`).join('')}</div>`;
+  $('below').innerHTML=done?`<p style="margin:16px 0 0"><b class="mark" style="color:var(--${right(i)?'ok':'no'})">${right(i)?t('맞혔습니다.','Correct.'):t('틀렸습니다.','Wrong.')}</b> ${(d=>t(`점이나 그래프에 손을 대면 값이 나옵니다. 세기 차이는 ${d}입니다.`,`Touch or hover over a chart to see values. The strengths differ by ${d}.`))(Math.abs(Math.abs(q[0].r)-Math.abs(q[1].r)).toFixed(2))}</p><div class="rev" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${q.map(facts).join('')}</div>`:'';
+  if(done)q.forEach((z,j)=>plot($('duel').children[j].querySelector('svg'),z,{own:1}))}
 }
 function answer(b){if(S.ans[S.i]!=null)return;S.ans[S.i]=b;store[S.mode][1]++;if(right(S.i))store[S.mode][0]++;save();game()}
 function next(){if(S.ans[S.i]==null)return;if(S.i<S.qs.length-1){S.i++;game();scrollTo(0,0)}else show('result')}
@@ -259,17 +267,21 @@ $('next').onclick=next;$('stop').onclick=()=>{S.qs=S.qs.slice(0,S.ans.length);S.
 addEventListener('keydown',e=>{if(S.view!=='game'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'&&!e.target.closest?.('#stop,header')&&S.ans[S.i]!=null){e.preventDefault();next();return}const n=S.mode==='A'?nk():2;let b=/^\d$/.test(e.key)?(e.key==='0'?9:+e.key-1):S.mode==='B'?{ArrowLeft:0,ArrowRight:1}[e.key]:undefined;if(b>=0&&b<n){e.preventDefault();answer(b)}});
 
 /* ---------- 결과 ---------- */
+// 감각 점수: y=x 선까지의 세로 거리(|고른 구간의 가운데 − 실제|) 평균을, 같은 문제를 찍을 때 0점, 구간을 모두 맞힐 때 100점으로 환산
+function sense(){const k=nk(),n=S.qs.length;let dist=0,rnd=0,best=0;S.qs.forEach((q,i)=>{const r=Math.abs(get(q[0]).r),g=j=>Math.abs((j+.5)/k-r);dist+=g(S.ans[i])/n;best+=g(Math.min(k-1,Math.floor(r*k)))/n;for(let j=0;j<k;j++)rnd+=g(j)/k/n});return{dist,rnd,best,score:Math.max(0,Math.min(100,Math.round(100*(rnd-dist)/(rnd-best))))}}
 function result(){const n=S.qs.length,ok=S.qs.filter((_,i)=>right(i)).length,k=nk(),base=S.mode==='A'?n/k:n/2;
- $('score').textContent=`${ok}/${n}`;let v=`찍기만 해도 평균 ${base.toFixed(base%1?1:0)}개는 맞습니다.`,pts=null;
- if(S.mode==='A'){pts=S.qs.map((q,i)=>[(S.ans[i]+.5)/k,Math.abs(get(q[0]).r),right(i)]);const d=pts.reduce((s,p)=>s+p[0]-p[1],0)/n;v+=Math.abs(d)<.05?' 상관을 부풀리거나 줄여 보는 쏠림은 거의 없었습니다.':d>0?` 상관을 실제보다 평균 ${d.toFixed(2)}만큼 크게 봤습니다.`:` 상관을 실제보다 평균 ${(-d).toFixed(2)}만큼 작게 봤습니다.`}
- $('verdict').textContent=v;
+ $('score').textContent=`${ok}/${n}`;$('lscore').textContent=t('맞힌 개수','Correct');$('lsense').textContent=t('감각 점수','Sense score');$('sbox').hidden=S.mode!=='A';let v,pts=null;const b1=base.toFixed(base%1?1:0);
+ if(S.mode==='A'){pts=S.qs.map((q,i)=>[(S.ans[i]+.5)/k,Math.abs(get(q[0]).r),right(i)]);const m=sense(),d=pts.reduce((s,p)=>s+p[0]-p[1],0)/n;$('sense').textContent=m.score;
+  v=t(`내 답은 실제 상관과 평균 ${m.dist.toFixed(2)}만큼 떨어져 있었습니다. 같은 문제를 찍으면 평균 ${m.rnd.toFixed(2)}(0점), 구간을 모두 맞히면 ${m.best.toFixed(2)}(100점)입니다.`,`On average your answers were ${m.dist.toFixed(2)} away from the true correlation. Random guessing on the same questions gives ${m.rnd.toFixed(2)} (score 0), and getting every range right gives ${m.best.toFixed(2)} (score 100).`)+(Math.abs(d)<.05?t(' 부풀리거나 줄여 보는 쏠림은 거의 없었습니다.',' You showed almost no lean toward guessing high or low.'):d>0?t(` 실제보다 평균 ${d.toFixed(2)}만큼 크게 보는 쪽이었습니다.`,` You leaned high, by ${d.toFixed(2)} on average.`):t(` 실제보다 평균 ${(-d).toFixed(2)}만큼 작게 보는 쪽이었습니다.`,` You leaned low, by ${(-d).toFixed(2)} on average.`))}
+ else v=t(`찍기만 해도 평균 ${b1}개는 맞습니다.`,`Random guessing gets ${b1} right on average.`);
+ $('verdict').textContent=v;$('calib').setAttribute('aria-label',t('내 답과 실제 상관계수 비교','Your answers against the true correlations'));
  const s=$('calib'),[w,h]=box(s),m=30;s.setAttribute('viewBox',`0 0 ${w} ${h}`);const X=a=>m+a*(w-m-14),Y=a=>h-m-a*(h-m-26);let g='';
- if(pts){g=`<rect x="${X(0)}" y="${Y(1)}" width="${X(1)-X(0)}" height="${Y(0)-Y(1)}" fill="#fff" fill-opacity=".1"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#fff" stroke-dasharray="4 5"/><text x="${X(1)}" y="${h-8}" text-anchor="end" fill="#fff" font-size="13">내 답 →</text><text x="${X(0)}" y="16" fill="#fff" font-size="13">↑ 실제 상관</text><text x="${X(0)}" y="${h-8}" fill="#fff" font-size="13">0</text>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="8" fill="${p[2]?'#fff':'#ff7a45'}" stroke="#2a3fdc" stroke-width="2"/>`).join('')}
- else{const bw=(w-20)/n;S.qs.forEach((q,i)=>{const[a,b]=q.map(z=>Math.abs(get(z).r)),x=10+i*bw,o=right(i);const every=Math.ceil(n/10);g+=[a,b].map((r,j)=>`<rect x="${x+bw*.12+j*bw*.38}" y="${Y(r)}" width="${bw*.32}" height="${Y(0)-Y(r)}" fill="${S.ans[i]===j?(o?'#fff':'#ff7a45'):'#8d9af5'}"/>`).join('')+((i+1)%every===0?`<text x="${x+bw*.48}" y="${h-10}" text-anchor="middle" font-size="13" fill="#fff">${i+1}</text>`:'')});g+=`<text x="10" y="14" font-size="13" fill="#fff">문제별 두 상관의 세기. 흰색은 맞힌 선택, 주황은 틀린 선택</text>`}
+ if(pts){g=`<rect x="${X(0)}" y="${Y(1)}" width="${X(1)-X(0)}" height="${Y(0)-Y(1)}" fill="#fff" fill-opacity=".1"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#fff" stroke-dasharray="4 5"/><text x="${X(1)}" y="${h-8}" text-anchor="end" fill="#fff" font-size="13">${t('내 답 →','My answer →')}</text><text x="${X(0)}" y="16" fill="#fff" font-size="13">${t('↑ 실제 상관','↑ True correlation')}</text><text x="${X(0)}" y="${h-8}" fill="#fff" font-size="13">0</text>`+pts.map(p=>`<path d="M${X(p[0])} ${Y(p[1])}V${Y(p[0])}" stroke="${p[2]?'#fff':'#ff7a45'}" stroke-width="2"/>`).join('')+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="8" fill="${p[2]?'#fff':'#ff7a45'}" stroke="#2a3fdc" stroke-width="2"/>`).join('')}
+ else{const bw=(w-20)/n;S.qs.forEach((q,i)=>{const[a,b]=q.map(z=>Math.abs(get(z).r)),x=10+i*bw,o=right(i);const every=Math.ceil(n/10);g+=[a,b].map((r,j)=>`<rect x="${x+bw*.12+j*bw*.38}" y="${Y(r)}" width="${bw*.32}" height="${Y(0)-Y(r)}" fill="${S.ans[i]===j?(o?'#fff':'#ff7a45'):'#8d9af5'}"/>`).join('')+((i+1)%every===0?`<text x="${x+bw*.48}" y="${h-10}" text-anchor="middle" font-size="13" fill="#fff">${i+1}</text>`:'')});g+=`<text x="10" y="14" font-size="13" fill="#fff">${t('문제별 두 상관의 세기. 흰색은 맞힌 선택, 주황은 틀린 선택','White: right choice. Orange: wrong choice')}</text>`}
  s.innerHTML=g;
- $('list').innerHTML=S.qs.map((q,i)=>`<li><b style="color:var(--${right(i)?'ok':'no'})" aria-label="${right(i)?'정답':'오답'}">${right(i)?'○':'×'}</b><span>${q.map((z,j)=>{const t=get(z);return`<span style="display:block;${S.mode==='B'&&j===S.ans[i]?'font-weight:700':''}">${nm(t.x)} × ${nm(t.y)} <span class="sub">${esc(t.f.unit)}</span></span>`}).join('')}</span><b style="text-align:right">${q.map(z=>`<span style="display:block">${fmt(get(z).r)}</span>`).join('')}</b></li>`).join('');
- const t=store[S.mode];$('total').textContent=`이 기기에서 지금까지 ${S.mode==='A'?'구간 맞히기':'더 센 쪽 고르기'} ${t[1]}문제 중 ${t[0]}문제를 맞혔습니다 (${Math.round(100*t[0]/Math.max(1,t[1]))}%).`;$('copy').textContent='결과 복사';rank()}
-$('copy').onclick=async()=>{const t=`상관 감각 퀴즈 · ${S.mode==='A'?'구간 맞히기':'더 센 쪽 고르기'} (${DIFF.find(d=>d[0]===S.diff)[1]})\n${S.qs.map((_,i)=>right(i)?'○':'×').join('').replace(/.{10}(?=.)/g,'$&\n')} ${$('score').textContent}${RK[S.id]?.top?` · 상위 ${RK[S.id].top}%`:''}\n${location.href.split('#')[0]}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='복사했습니다'}catch{$('copy').textContent='복사할 수 없습니다'}};
+ $('list').innerHTML=S.qs.map((q,i)=>`<li><b style="color:var(--${right(i)?'ok':'no'})" aria-label="${right(i)?t('정답','Correct'):t('오답','Wrong')}">${right(i)?'○':'×'}</b><span>${q.map((z,j)=>{const w=get(z);return`<span style="display:block;${S.mode==='B'&&j===S.ans[i]?'font-weight:700':''}">${nm(w.x)} × ${nm(w.y)} <span class="sub">${esc(un(w.f))}</span></span>`}).join('')}</span><b style="text-align:right">${q.map(z=>`<span style="display:block">${fmt(get(z).r)}</span>`).join('')}</b></li>`).join('');
+ const tot=store[S.mode],pc=Math.round(100*tot[0]/Math.max(1,tot[1]));$('total').textContent=t(`이 기기에서 지금까지 ${mn()} ${tot[1]}문제 중 ${tot[0]}문제를 맞혔습니다 (${pc}%).`,`On this device so far, ${mn()}: ${tot[0]} of ${tot[1]} correct (${pc}%).`);$('copy').textContent=t('결과 복사','Copy result');rank()}
+$('copy').onclick=async()=>{const w=`${t('상관 감각 퀴즈','Correlation Sense')} · ${mn()} (${dn(S.diff)})\n${S.qs.map((_,i)=>right(i)?'○':'×').join('').replace(/.{10}(?=.)/g,'$&\n')} ${$('score').textContent}${S.mode==='A'?t(` · 감각 점수 ${sense().score}`,` · Sense score ${sense().score}`):''}${RK[S.id]?.top?t(` · 상위 ${RK[S.id].top}%`,` · top ${RK[S.id].top}%`):''}${SHARE?'\n'+location.origin+location.pathname+(L==='en'?'?lang=en':''):''}`;try{await navigator.clipboard.writeText(w);$('copy').textContent=t('복사했습니다','Copied')}catch{$('copy').textContent=t('복사할 수 없습니다','Could not copy')}};
 $('again').onclick=()=>start(S.mode);$('tohome').onclick=()=>show('home');
 
 /* ---------- 순위 ---------- */
@@ -277,50 +289,58 @@ const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-10
 let uid;try{uid=localStorage.getItem(KEY+'id');if(!uid)localStorage.setItem(KEY+'id',uid=uuid())}catch{uid=uuid()}
 let RK={};
 async function rank(){const el=$('rank'),id=S.id;if(!id||!LIVE){el.innerHTML='';return}
- if(!RK[id]){el.innerHTML='<p class="sub" style="margin:0">순위를 계산하는 중입니다.</p>';
+ if(!RK[id]){el.innerHTML='<p class="sub" style="margin:0">'+t('순위를 계산하는 중입니다.','Working out your rank.')+'</p>';
   try{const q=await fetch('/api/games',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,uid,mode:S.mode,diff:S.diff,all:S.cats.length===CATS.length,qs:S.qs,ans:S.ans}),signal:AbortSignal.timeout(12000)});if(!q.ok)throw 0;RK[id]=await q.json()}
-  catch{if(S.id===id&&S.view==='result'){el.innerHTML='<p style="margin:0">순위를 불러오지 못했습니다. <button class="pill" id="rerank">다시 시도</button></p>';$('rerank').onclick=rank}return}}
- if(S.id!==id||S.view!=='result')return;const k=RK[id],who=`${S.mode==='A'?'구간 맞히기':'더 센 쪽 고르기'}, ${DIFF.find(d=>d[0]===S.diff)[1]}`;
- if(!k.ranked&&S.qs.length<RANK){el.innerHTML=`<p style="margin:0">순위는 ${RANK}문제 이상 풀면 나옵니다.</p>`;return}
- if(!k.ranked){el.innerHTML='<p style="margin:0">순위는 분야를 전체로 두고 할 때만 나옵니다. 고른 분야마다 문제 난이도가 다르기 때문입니다.</p>';return}
- if(k.top==null){el.innerHTML=`<p style="margin:0">아직 다른 사람 ${k.n}명의 기록만 있습니다. ${k.min}명이 모이면 상위 몇 %인지 보여 드립니다. (${who})</p>`;return}
+  catch{if(S.id===id&&S.view==='result'){el.innerHTML='<p style="margin:0">'+t('순위를 불러오지 못했습니다.','Could not load the ranking.')+' <button class="pill" id="rerank">'+t('다시 시도','Try again')+'</button></p>';$('rerank').onclick=rank}return}}
+ if(S.id!==id||S.view!=='result')return;const k=RK[id],who=`${mn()}, ${dn(S.diff)}`,kn=k.n?.toLocaleString(L);
+ if(!k.ranked&&S.qs.length<RANK){el.innerHTML=`<p style="margin:0">${t(`순위는 ${RANK}문제 이상 풀면 나옵니다.`,`Answer ${RANK} or more questions to get a rank.`)}</p>`;return}
+ if(!k.ranked){el.innerHTML=`<p style="margin:0">${t('순위는 분야를 전체로 두고 할 때만 나옵니다. 고른 분야마다 문제 난이도가 다르기 때문입니다.','Ranks are only given when all topics are selected, because topics differ in difficulty.')}</p>`;return}
+ if(k.top==null){el.innerHTML=`<p style="margin:0">${t(`아직 다른 사람 ${kn}명의 기록만 있습니다. ${k.min}명이 모이면 상위 몇 %인지 보여 드립니다. (${who})`,`Only ${kn} other people have played so far. Your percentile appears once there are ${k.min}. (${who})`)}</p>`;return}
  const m=new Map(k.dist),lo=Math.min(k.bin,...m.keys()),hi=Math.max(k.bin,...m.keys()),mx=Math.max(...m.values()),B=[];for(let b=hi;b>=lo;b--)B.push(b);
- el.innerHTML=`<div class="big">상위 ${k.top}%</div><p style="margin:4px 0 0">다른 사람 ${k.n.toLocaleString()}명의 첫 판과 비교했습니다 (${who}).${S.qs.length>RANK?` 문제 수가 달라도 견줄 수 있게 처음 ${RANK}문제만 셌습니다.`:''} ${S.mode==='A'?`${S.qs.length>RANK?'그 문제들에서 ':''}실제 값과 평균 ${(k.bin/100).toFixed(2)}만큼 떨어졌습니다.`:''}</p><div id="hist" role="img" aria-label="다른 사람들의 점수 분포. 주황색이 나">${B.map(b=>`<i class="${b===k.bin?'me':''}" style="height:${Math.max(b===k.bin?6:0,100*(m.get(b)||0)/mx)}%"></i>`).join('')}</div><div class="ends sub"><span>← 어긋남</span><span>주황색이 내 위치</span><span>정확함 →</span></div>`}
+ el.innerHTML=`<div class="big">${t(`상위 ${k.top}%`,`Top ${k.top}%`)}</div><p style="margin:4px 0 0">${t(`다른 사람 ${kn}명의 첫 판과 비교했습니다 (${who}).`,`Compared with the first games of ${kn} other people (${who}).`)}${S.qs.length>RANK?t(` 문제 수가 달라도 견줄 수 있게 처음 ${RANK}문제만 셌습니다.`,` Only the first ${RANK} questions count, so games of any length compare fairly.`):''}${S.mode==='A'?t(` ${S.qs.length>RANK?'그 문제들에서 ':''}실제 값과 평균 ${(k.bin/100).toFixed(2)}만큼 떨어졌습니다.`,` ${S.qs.length>RANK?'On those, you':'You'} were ${(k.bin/100).toFixed(2)} away on average.`):''}</p><div id="hist" role="img" aria-label="${t('다른 사람들의 점수 분포. 주황색이 나','Distribution of other scores. Orange is you')}">${B.map(b=>`<i class="${b===k.bin?'me':''}" style="height:${Math.max(b===k.bin?6:0,100*(m.get(b)||0)/mx)}%"></i>`).join('')}</div><div class="ends sub"><span>${t('← 어긋남','← Further off')}</span><span>${t('주황색이 내 위치','Orange is you')}</span><span>${t('정확함 →','Closer →')}</span></div>`}
 
 /* ---------- 자료실 ---------- */
 function data(){const F=DB.filter(f=>f.data);if(!S.ex){const f=IX.mlb||F[0];S.ex=[f.key,0,1]}
- $('dsum').textContent=`자료 ${DB.length}종, 변수 ${DB.reduce((s,f)=>s+f.vars.length,0)}개, 출제하는 쌍 ${DB.reduce((s,f)=>s+f.pairs.filter(p=>p[5]).length,0).toLocaleString()}개. 원하는 두 변수를 골라 보세요.`;
- $('sF').innerHTML=CATS.map(c=>`<optgroup label="${c}">${F.filter(f=>f.cat===c).map(f=>`<option value="${f.key}">${esc(f.unit)}</option>`).join('')}</optgroup>`).join('');$('sF').value=S.ex[0];drawEx()}
+ const nv=DB.reduce((s,f)=>s+f.vars.length,0),np=DB.reduce((s,f)=>s+f.pairs.filter(p=>p[5]).length,0).toLocaleString(L);$('dsum').textContent=t(`자료 ${DB.length}종, 변수 ${nv}개, 출제하는 쌍 ${np}개. 원하는 두 변수를 골라 보세요.`,`${DB.length} datasets, ${nv} variables, ${np} pairs in the quiz. Pick any two variables.`);
+ $('sF').innerHTML=CATS.map(c=>`<optgroup label="${cn(c)}">${F.filter(f=>f.cat===c).map(f=>`<option value="${f.key}">${esc(un(f))}</option>`).join('')}</optgroup>`).join('');$('sF').value=S.ex[0];drawEx()}
 function drawEx(){let[k,a,b]=S.ex;const f=IX[k],o=f.vars.map((v,i)=>`<option value="${i}">${nm(v)}</option>`).join('');$('sX').innerHTML=$('sY').innerHTML=o;$('sX').value=a;$('sY').value=b;
  const P=(i,j)=>f.pairs.find(p=>p[0]===Math.min(i,j)&&p[1]===Math.max(i,j)),p=P(a,b);
- $('dview').innerHTML=a===b?'<p>서로 다른 두 변수를 골라 주세요.</p>':!p?'<p>두 값이 함께 있는 표본이 20개보다 적어 계산하지 않았습니다.</p>':gloss({f,x:f.vars[p[0]],y:f.vars[p[1]]})+reveal({f,p,r:p[2],x:f.vars[p[0]],y:f.vars[p[1]]})+(p[5]?'':'<p class="sub">정의가 겹치거나 소수의 극단값에 좌우되는 쌍이라 퀴즈에는 내지 않습니다.</p>');
+ $('dview').innerHTML=a===b?`<p>${t('서로 다른 두 변수를 골라 주세요.','Choose two different variables.')}</p>`:!p?`<p>${t('두 값이 함께 있는 표본이 20개보다 적어 계산하지 않았습니다.','Fewer than 20 samples have both values, so this was not calculated.')}</p>`:gloss({f,x:f.vars[p[0]],y:f.vars[p[1]]})+reveal({f,p,r:p[2],x:f.vars[p[0]],y:f.vars[p[1]]})+(p[5]?'':`<p class="sub">${t('정의가 겹치거나 소수의 극단값에 좌우되는 쌍이라 퀴즈에는 내지 않습니다.','This pair is left out of the quiz because the definitions overlap or a few extreme values drive it.')}</p>`);
  if(p&&a!==b)plot($('dview').querySelector('svg'),{f,p});
- const n=f.vars.length;$('heatcap').textContent='진할수록 상관이 강합니다. 칸을 누르면 위에 그 쌍이 나옵니다.';$('heat').style.gridTemplateColumns=`repeat(${n},1fr)`;$('heat').style.maxWidth=Math.min(560,n*56)+'px';
+ const n=f.vars.length;$('heatcap').textContent=t('진할수록 상관이 강합니다. 칸을 누르면 위에 그 쌍이 나옵니다.','Darker means stronger. Press a square to see that pair above.');$('heat').style.gridTemplateColumns=`repeat(${n},1fr)`;$('heat').style.maxWidth=Math.min(560,n*56)+'px';
  $('heat').innerHTML=[...Array(n*n).keys()].map(z=>{const i=z/n|0,j=z%n,q=i!==j&&P(i,j);return`<i data-z="${i},${j}" title="${i===j?'':nm(f.vars[i])+' × '+nm(f.vars[j])+(q?' '+fmt(q[2]):'')}" class="${i===a&&j===b?'on':''}" style="${q?`background:color-mix(in oklab,var(--bt) ${Math.round(A(q)*100)}%,var(--soft))`:'background:none'}"></i>`}).join('')}
 $('sF').onchange=e=>{S.ex=[e.target.value,0,1];drawEx()};$('sX').onchange=e=>{S.ex[1]=+e.target.value;drawEx()};$('sY').onchange=e=>{S.ex[2]=+e.target.value;drawEx()};
 $('heat').onclick=e=>{const z=e.target.dataset?.z;if(!z)return;const[a,b]=z.split(',').map(Number);if(a!==b){S.ex=[S.ex[0],a,b];drawEx();$('dview').scrollIntoView({block:'nearest'})}};
 $('rand').onclick=()=>{const F=DB.filter(f=>f.data),c=CATS[rnd(CATS.length)],G=F.filter(f=>f.cat===c),f=G[rnd(G.length)],p=f.pairs[rnd(f.pairs.length)];S.ex=[f.key,p[0],p[1]];$('sF').value=f.key;drawEx()};
 
 /* ---------- 화면 전환 ---------- */
-function home(){$('diff').innerHTML=DIFF.map(([k,t])=>`<button class="pill" data-k="${k}" aria-pressed="${S.diff===k}">${t}</button>`).join('');$('diffnote').textContent=NOTE[S.diff];
- for(const b of $('counts').querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===S.n);if(document.activeElement!==$('cnt'))$('cnt').value=S.n;$('cntnote').textContent=!LIVE?'1문제부터 100문제까지. 중간에 멈춰도 결과를 볼 수 있습니다.':S.n<RANK?`순위는 ${RANK}문제 이상일 때 나옵니다.`:S.n>RANK?`중간에 멈춰도 결과를 볼 수 있습니다. 순위는 처음 ${RANK}문제로 매깁니다.`:'순위도 함께 나옵니다.';
- $('cats').innerHTML=`<button class="pill" data-c="all" aria-pressed="${S.cats.length===CATS.length}">전체</button>`+CATS.map(c=>`<button class="pill" data-c="${c}" aria-pressed="${S.cats.length<CATS.length&&S.cats.includes(c)}">${c}</button>`).join('');
- if(DB.length)$('status').textContent=`지금 고른 분야에서 낼 수 있는 쌍은 ${pool().length.toLocaleString()}개입니다.`}
+function home(){$('diff').innerHTML=DIFF.map(k=>`<button class="pill" data-k="${k}" aria-pressed="${S.diff===k}">${dn(k)}</button>`).join('');$('diffnote').textContent=t(NOTE,NEN)[S.diff];
+ for(const b of $('counts').querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===S.n);if(document.activeElement!==$('cnt'))$('cnt').value=S.n;$('cntnote').textContent=!LIVE?t('1문제부터 100문제까지. 중간에 멈춰도 결과를 볼 수 있습니다.','From 1 to 100. You can stop early and still see your results.'):S.n<RANK?t(`순위는 ${RANK}문제 이상일 때 나옵니다.`,`Ranks need ${RANK} or more questions.`):S.n>RANK?t(`중간에 멈춰도 결과를 볼 수 있습니다. 순위는 처음 ${RANK}문제로 매깁니다.`,`You can stop early and still see your results. Your rank uses the first ${RANK} questions.`):t('순위도 함께 나옵니다.','You will also get a rank.');
+ $('cats').innerHTML=`<button class="pill" data-c="all" aria-pressed="${S.cats.length===CATS.length}">${t('전체','All')}</button>`+CATS.map(c=>`<button class="pill" data-c="${c}" aria-pressed="${S.cats.length<CATS.length&&S.cats.includes(c)}">${cn(c)}</button>`).join('');
+ if(DB.length)$('status').textContent=t(`지금 고른 분야에서 낼 수 있는 쌍은 ${pool().length.toLocaleString(L)}개입니다.`,`${pool().length.toLocaleString(L)} pairs are available in the selected topics.`)}
 $('diff').onclick=e=>{const k=e.target.dataset.k;if(k){S.diff=k;save();home()}};
 $('counts').onclick=e=>{const n=+e.target.dataset?.n;if(n){S.n=n;save();home()}};
 $('cnt').oninput=e=>{const n=Math.round(+e.target.value);if(n>=1&&n<=MAX){S.n=n;save();home()}};$('cnt').onchange=e=>{const n=Math.round(+e.target.value);if(e.target.value!=='')S.n=Math.min(MAX,Math.max(1,n||S.n));save();home();e.target.value=S.n};
 $('cats').onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(c==='all')S.cats=[...CATS];else if(S.cats.length===CATS.length)S.cats=[c];else{S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];if(!S.cats.length)S.cats=[...CATS]}save();home()};
 const V={home,game,result,data};
-function show(v){S.view=v;for(const k in V)$(k).hidden=k!==v;$('navdata').textContent=v==='data'?'퀴즈로':'자료실';V[v]();scrollTo(0,0);
+function show(v){S.view=v;for(const k in V)$(k).hidden=k!==v;$('navdata').textContent=v==='data'?t('퀴즈로','Quiz'):t('자료실','Data library');V[v]();scrollTo(0,0);
  if(v==='data'&&location.hash!=='#data')location.hash='data';if(v!=='data'&&location.hash==='#data')location.hash='quiz'}
 $('startA').onclick=()=>start('A');$('startB').onclick=()=>start('B');$('logo').onclick=()=>show('home');$('navdata').onclick=()=>DB.length&&show(S.view==='data'?'home':'data');
 addEventListener('hashchange',()=>{if(DB.length){if(location.hash==='#data'&&S.view!=='data')show('data');else if(location.hash!=='#data'&&S.view==='data')show('home')}});
 let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>DB.length&&V[S.view](),150)});
-$('privacy').hidden=!LIVE;home();
-async function load(old){try{const res=await fetch('data.json');if(!res.ok)throw 0;const rd=res.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('status').textContent=`자료를 불러오는 중입니다. ${(n/1e6).toFixed(1)}MB 받음`}
+/* ---------- 언어 ---------- */
+function setLang(l,keep){L=l==='en'?'en':'ko';document.documentElement.lang=L;document.title=t('상관 감각 퀴즈','Correlation Sense');for(const e of document.querySelectorAll('[data-en]')){e.dataset.ko??=e.innerHTML;e.innerHTML=t(e.dataset.ko,e.dataset.en)}
+ $('langnow').textContent=t('한국어','English');$('lang').setAttribute('aria-label',t('언어 선택: 한국어','Language: English'));for(const b of $('langs').children)b.setAttribute('aria-current',b.dataset.l===L);
+ if(keep)try{localStorage.setItem(KEY+'lang',L)}catch{}
+ const y=scrollY;if(DB.length)show(S.view);else home();scrollTo(0,y)}
+const menu=o=>{$('langs').hidden=!o;$('lang').setAttribute('aria-expanded',o)};
+$('lang').onclick=e=>{e.stopPropagation();menu($('langs').hidden)};$('langs').onclick=e=>{const l=e.target.dataset.l;if(l){menu(false);setLang(l,true);$('lang').focus()}};
+addEventListener('click',()=>menu(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langs').hidden){menu(false);$('lang').focus()}});
+$('privacy').hidden=!LIVE;{let l=new URLSearchParams(location.search).get('lang');try{l??=localStorage.getItem(KEY+'lang')}catch{}setLang(l)}
+async function load(old){try{const res=await fetch('data.json');if(!res.ok)throw 0;const rd=res.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('status').textContent=t(`자료를 불러오는 중입니다. ${(n/1e6).toFixed(1)}MB 받음`,`Loading the data. ${(n/1e6).toFixed(1)} MB received`)}
  DB=JSON.parse(await new Blob(ch).text());DB.forEach(f=>IX[f.key]=f);
  if(old?.view&&(!old.qs?.length||old.qs.flat().every(([k,i])=>IX[k]?.pairs[i])))Object.assign(S,old);
- show(location.hash==='#data'?'data':S.view)}catch(e){$('status').textContent='자료를 불러오지 못했습니다. 새로고침해 주세요.'}}
+ show(location.hash==='#data'?'data':S.view)}catch(e){$('status').textContent=t('자료를 불러오지 못했습니다. 새로고침해 주세요.','Could not load the data. Please refresh the page.')}}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(load):load(window.claude?.hot?.data);
 }
